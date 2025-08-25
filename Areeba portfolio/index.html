@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphic Design Portfolio</title>
+<style>
+:root{--bg:#0b0b0c;--fg:#f6f6f7;--muted:#a1a1aa;--accent:#7c3aed;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.header{max-width:1100px;margin:40px auto 10px;padding:0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between}
+.brand{font-size:28px;font-weight:700;letter-spacing:.3px}
+.tag{color:var(--muted);font-size:14px}
+.grid{max-width:1100px;margin:10px auto 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:0 20px}
+.card{position:relative;border:1px solid #222;border-radius:14px;overflow:hidden;background:#111}
+.card img{width:100%;height:240px;object-fit:cover;display:block;transition:transform .25s ease}
+.card:hover img{transform:scale(1.02)}
+.card .caption{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:10px;font-size:12px}
+.footer{max-width:1100px;margin:0 auto 30px;padding:0 20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92vw;max-height:86vh;border-radius:14px;border:1px solid #333;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.close{position:absolute;top:16px;right:16px;background:#111;color:#fff;border:1px solid #333;padding:8px 12px;border-radius:10px;cursor:pointer}
+</style>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <div class="brand">Areeba Akbar – Graphic Designer</div>
+      <div class="tag">Selected works: branding · thumbnails · posters · social media</div>
+    </div>
+    <div class="tag">Contact: areebaakbar19@gmail.com</div>
+  </header>
+  <main class="grid">
+    <button class="card" onclick="openLightbox('portfolio_assets/design_01.jpeg')"><img src="portfolio_assets/design_01.jpeg" alt="Design 1"/><span class="caption">Design 1</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_02.jpeg')"><img src="portfolio_assets/design_02.jpeg" alt="Design 2"/><span class="caption">Design 2</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_03.jpeg')"><img src="portfolio_assets/design_03.jpeg" alt="Design 3"/><span class="caption">Design 3</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_04.jpeg')"><img src="portfolio_assets/design_04.jpeg" alt="Design 4"/><span class="caption">Design 4</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_05.jpeg')"><img src="portfolio_assets/design_05.jpeg" alt="Design 5"/><span class="caption">Design 5</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_06.jpeg')"><img src="portfolio_assets/design_06.jpeg" alt="Design 6"/><span class="caption">Design 6</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_07.jpeg')"><img src="portfolio_assets/design_07.jpeg" alt="Design 7"/><span class="caption">Design 7</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_08.jpeg')"><img src="portfolio_assets/design_08.jpeg" alt="Design 8"/><span class="caption">Design 8</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_09.jpeg')"><img src="portfolio_assets/design_09.jpeg" alt="Design 9"/><span class="caption">Design 9</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_10.jpeg')"><img src="portfolio_assets/design_10.jpeg" alt="Design 10"/><span class="caption">Design 10</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_11.jpeg')"><img src="portfolio_assets/design_11.jpeg" alt="Design 11"/><span class="caption">Design 11</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_12.jpeg')"><img src="portfolio_assets/design_12.jpeg" alt="Design 12"/><span class="caption">Design 12</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_13.jpeg')"><img src="portfolio_assets/design_13.jpeg" alt="Design 13"/><span class="caption">Design 13</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_14.jpeg')"><img src="portfolio_assets/design_14.jpeg" alt="Design 14"/><span class="caption">Design 14</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_15.jpeg')"><img src="portfolio_assets/design_15.jpeg" alt="Design 15"/><span class="caption">Design 15</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_16.jpeg')"><img src="portfolio_assets/design_16.jpeg" alt="Design 16"/><span class="caption">Design 16</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_17.jpeg')"><img src="portfolio_assets/design_17.jpeg" alt="Design 17"/><span class="caption">Design 17</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_18jpeg' )"><img src="portfolio_assets/design_18.jpeg" alt="Design 18"/><span class="caption">Design 18</span></button>
+<button class="card" onclick="openLightbox('portfolio_assets/design_19.jpeg')"><img src="portfolio_assets/design_19.jpeg" alt="Design 19"/><span class="caption">Design 19</span></button>
+  </main>
+  <div class="footer">
+    <div>© 2025 Areeba Akbar</div>
+    <div>Built with love for visual storytelling</div>
+  </div>
+  <div id="lb" class="lightbox" onclick="closeLightbox(event)">
+    <button class="close" onclick="closeLightbox(event)">Close</button>
+    <img id="lbimg" src="" alt="Preview"/>
+  </div>
+<script>
+function openLightbox(src){
+  const lb=document.getElementById('lb'); const img=document.getElementById('lbimg');
+  img.src=src; lb.classList.add('open');
+}
+function closeLightbox(e){e.preventDefault(); e.stopPropagation(); document.getElementById('lb').classList.remove('open');}
+</script>
+</body>
+</html>
